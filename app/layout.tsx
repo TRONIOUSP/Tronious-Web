@@ -30,6 +30,18 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   title: SITE_NAME,
   description: "An innovative electronic product development company focused on delivering end-to-end solutions, from concept design and prototyping to manufacturing and deployment.",
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: SITE_NAME,
+    description: "Electronic product development from concept design and prototyping to manufacturing and deployment.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_NAME,
+    description: "Electronic product development from concept design and prototyping to manufacturing and deployment.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
