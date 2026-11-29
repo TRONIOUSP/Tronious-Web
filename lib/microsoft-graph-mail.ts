@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
 import type { ContactInquiry } from '@/lib/contact-inquiry'
 import { formatInquiryHtml } from '@/lib/contact-inquiry'
 
@@ -63,7 +65,10 @@ function safeSubjectPart(value: string) {
 export async function sendContactInquiry(inquiry: ContactInquiry) {
   const mailbox = requiredEnvironmentVariable('MICROSOFT_MAILBOX_ADDRESS')
   const recipient = process.env.CONTACT_RECIPIENT_EMAIL?.trim() || mailbox
-  const accessToken = await getAccessToken()
+  const [accessToken, logoContent] = await Promise.all([
+    getAccessToken(),
+    readFile(path.join(process.cwd(), 'public', 'tronious-logo-dark-mode.png'), 'base64'),
+  ])
 
   const response = await fetch(
     `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(mailbox)}/sendMail`,
@@ -87,6 +92,16 @@ export async function sendContactInquiry(inquiry: ContactInquiry) {
                 address: inquiry.email,
                 name: inquiry.name,
               },
+            },
+          ],
+          attachments: [
+            {
+              '@odata.type': '#microsoft.graph.fileAttachment',
+              name: 'tronious-logo.png',
+              contentType: 'image/png',
+              contentId: 'tronious-email-logo',
+              isInline: true,
+              contentBytes: logoContent,
             },
           ],
         },
