@@ -80,13 +80,20 @@ export default function ContactForm() {
           />
         </label>
       </div>
+      <p className="text-sm text-text-secondary">
+        <span aria-hidden="true" className="font-semibold text-accent">*</span> Required fields
+      </p>
       <div className={row2Class}>
         <label htmlFor="f-name" className={labelClass}>
-          Name
+          <span>
+            Name <span aria-hidden="true" className="text-accent">*</span>
+          </span>
           <input id="f-name" name="name" autoComplete="name" required className={fieldClass} />
         </label>
         <label htmlFor="f-company" className={labelClass}>
-          Company
+          <span>
+            Company <span aria-hidden="true" className="text-accent">*</span>
+          </span>
           <input
             id="f-company"
             name="company"
@@ -98,7 +105,9 @@ export default function ContactForm() {
       </div>
       <div className={row2Class}>
         <label htmlFor="f-email" className={labelClass}>
-          Work email
+          <span>
+            Work email <span aria-hidden="true" className="text-accent">*</span>
+          </span>
           <input
             id="f-email"
             name="email"
