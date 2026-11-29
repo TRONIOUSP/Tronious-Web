@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { NAV_LINKS, NAV_CTA } from '@/lib/nav'
+import BrandLogo from '@/components/BrandLogo'
 import ThemeToggle from '@/components/ui/ThemeToggle'
 
 export default function Header() {
@@ -66,8 +67,7 @@ export default function Header() {
     <header data-header="" data-scrolled={scrolled ? '' : undefined}>
       <div data-header-bar="">
         <Link href="/" className="brand" onClick={close} aria-label="TRONIOUS home">
-          <i aria-hidden="true" />
-          <span>TRONIOUS</span>
+          <BrandLogo fetchPriority="high" sizes="176px" />
         </Link>
 
         {/* Single nav list — reflowed by CSS between bar (lg+) and drawer (<lg).

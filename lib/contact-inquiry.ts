@@ -218,7 +218,7 @@ export function formatInquiryHtml(inquiry: ContactInquiry) {
               <td style="padding:26px 32px;background-color:#0f2740;border-bottom:4px solid #4fc3e6;">
                 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                   <tr>
-                    <td style="font-family:Arial,Helvetica,sans-serif;font-size:20px;line-height:26px;font-weight:700;letter-spacing:3px;color:#ffffff;">TRONIOUS</td>
+                    <td><img src="cid:tronious-email-logo" width="180" height="60" alt="TRONIOUS" border="0" style="display:block;width:180px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;"></td>
                     <td align="right"><span style="display:inline-block;padding:6px 10px;background-color:#17406b;font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:14px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#eaf1f8;">Website inquiry</span></td>
                   </tr>
                 </table>

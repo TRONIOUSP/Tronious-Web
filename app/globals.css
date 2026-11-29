@@ -154,28 +154,7 @@
     box-shadow: 0 10px 40px -24px rgba(8, 19, 30, 0.55);
   }
   [data-header] .brand {
-    gap: 0.65rem;
-    letter-spacing: 0.055em;
-  }
-  [data-header] .brand i {
-    position: relative;
-    display: grid;
-    width: 1.75rem;
-    aspect-ratio: 1;
-    place-items: center;
-    border: 1px solid color-mix(in srgb, var(--color-accent) 50%, var(--color-border-subtle));
-    border-radius: 0.55rem;
-    background: linear-gradient(145deg, var(--color-accent), var(--color-band-base));
-    box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--color-accent) 75%, transparent);
-    transform: rotate(-8deg);
-  }
-  [data-header] .brand i::after {
-    content: '';
-    width: 0.55rem;
-    aspect-ratio: 1;
-    border: 1px solid white;
-    border-radius: 50%;
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.16);
+    width: clamp(8.75rem, 12vw, 11rem);
   }
   [data-scroll-progress] {
     position: absolute;
@@ -926,17 +905,8 @@
   [data-header] .brand {
     display: flex;
     align-items: center;
-    gap: 0.625rem;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.0625rem;
-    letter-spacing: -0.015em;
-    color: var(--color-text-primary);
     text-decoration: none;
-    transition: color 0.15s;
-  }
-  [data-header] .brand:hover {
-    color: var(--color-accent);
+    flex: 0 0 auto;
   }
   [data-header-actions] {
     display: flex;
@@ -1843,6 +1813,10 @@
     letter-spacing: -0.015em;
     color: var(--color-text-primary);
     display: block;
+    margin-bottom: 0.75rem;
+  }
+  footer .footer-brand-logo {
+    width: min(15rem, 100%);
     margin-bottom: 0.75rem;
   }
   footer .foot > div:first-child p {
