@@ -1,0 +1,27 @@
+.logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.darkThemeLogo {
+  display: none;
+}
+
+:global(html[data-theme='dark']) .lightThemeLogo {
+  display: none;
+}
+
+:global(html[data-theme='dark']) .darkThemeLogo {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(html:not([data-theme])) .lightThemeLogo {
+    display: none;
+  }
+
+  :global(html:not([data-theme])) .darkThemeLogo {
+    display: block;
+  }
+}
